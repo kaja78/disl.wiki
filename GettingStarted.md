@@ -1,9 +1,11 @@
 # Components of DISL project
 
-* Model - Core of each DISL project is generic model of data integration (DI) process. Model is independent on target runtime environment.
+* Model - Core of each DISL project is data model and data mapping model making up generic model of data integration (DI) process. Model is independent on target runtime environment.
 * Patterns - Patterns are responsible for generating output or executing code on target runtime environment based on DISL model elements.
 * Context - Context defines named set of properties used to map model to topology of target runtime environment. The same model may (and should) be used to deploy and execute data integration process on multiple runtime environments. Context may also used to provide parametrisation for generic model of DI process.
 * Scripts - DISL scripts are entry points for DISL project. Scripts may be used to execute, simulate, deploy or test parts of data integration process. Scripts may be also used to generate documentation or reverse engineer database objetcs. Scripts may be launched from IDE, so any IDE supporting Groovy may be used for development of DISL projects. DISL scripts may be of course launched from command line or [Groovy console][GroovyConsole].
+
+![img/DISL model & pattern.jpg]
 
 #Model
 Elements of model are Groovy classes implemented using DISL API. DISL provides abstract parent class implementation for standard types of model elements in package org.disl.meta.
@@ -108,16 +110,18 @@ Sample table with annotations used to declare comments and constraint:
 Data mapping represents data transformation model defined in DISL.
 
 ### Mappings
-Mapping defines single data transformation. Each mapping consists of mapping sources, column mappings and optionaly mapping target. Mapping sources are database tables, views or other mappings (subqueries). Column mappings are SQL expressions based on mapping source columns. Mapping target specifies target table used to load transformed data into. Each mapping may be transformed into SQL query. Patterns are responsible for generating and executing target technology and design pattern specific code.
-DISL Mapping is defined as class extending org.disl.meta.Mapping.  Source and target tables are also defined as instance properties of corresponding type. Join conditions, set operations, filters, group by and having clause may be defined by corresponding method calls in initMapping() method. Column mappings are defined as instance properties of type ColumnMapping. ColumnMapping must be initialize by values returned by createExpressionMapping() or createAggregateColumnMapping() methods. Alternatively one can use shorthannd methods e() or a().  All methods accept one parameter containing SQL expression. It may be string or column  of mapping source class. Groovy provides great string interpolation and multi line string support (see <http://www.groovy-lang.org/syntax.html#_double_quoted_string>). When referring to columns in SQL expressions string interpolation should be used whenever possible. For example use "AVG${emp.SALARY}" instead of "AVG(emp.SALARY)". This enables proper refactoring and source code impact analysis in IDE.
+Mapping defines single data transformation. Each mapping consists of mapping sources, column mappings and optionally mapping target. Mapping sources are database tables, views or other mappings (subqueries). Column mappings are SQL expressions based on mapping source columns. Mapping target specifies target table used to load transformed data into. Each mapping may be transformed into SQL query. Patterns are responsible for generating and executing target technology and design pattern specific code. In case DISL table used as mapping source represents non database object (text file, JSON ...) corresponding data must be imported into staging table before executing SQL query. Generated SQL query uses this staging table in its from clause. Importing data into staging table may be assured by corresponding table pattern. 
+DISL Mapping is defined as class extending org.disl.meta.Mapping.  Source and target tables are also defined as instance properties of corresponding type. Join conditions, set operations, filters, group by and having clause may be defined by corresponding method calls in initMapping() method. Column mappings are defined as instance properties of type ColumnMapping. ColumnMapping must be initialize by values returned by createExpressionMapping() or createAggregateColumnMapping() methods. Alternatively one can use shorthannd methods e() or a().  All methods accept one parameter containing SQL expression. It may be string or column  of mapping source class. Groovy provides great string interpolation and multi line string support (see <http://www.groovy-lang.org/syntax.html#_double_quoted_string>). When referring to columns in SQL expressions string interpolation should be used whenever possible. For example use "AVG(${emp.SALARY})" instead of "AVG(emp.SALARY)". This enables proper refactoring and source code impact analysis in IDE.
 If mapping contains one ore more AgregateColumnMappings (createAggregateColumnMapping() or a() is used to initialize column mapping), group by clause is automatically generated as part of SQL query.  
 At runtime Mapping instances are created by MetaFactory class which ensures proper initialization of Mapping instance including dependency injection.
 
 Sample mapping:
 
-	class DepartmentSubquery extends Subquery {
+	class Load_TARGET_TABLE extends LoadTableMapping {
 		DEPARTMENT dep
 		EMPLOYEE emp
+		
+		TARGET_TABLE target
 		
 		ColumnMapping DEPARTMENT_ID=e dep.ID
 		ColumnMapping DEPARTMENT_NAME=e dep.NAME
