@@ -214,17 +214,75 @@ Unit tests may be defined in separate files or as part of library:
 		"AVG(${amountForFemale(sexFlag,amount)})"
 	}
 	
-	
-## JUnit tests
+# Pattern
 
-## Workflow
+Pattern is composed from Steps. Each step represents template used to generate executable code based on DISL model element.
+The code template for each step is defined by getCode() method. The simulate() method outputs generated code to console for testing purposes.
+The executeInternal() method implements step execution. It typically takes generated code from getCode() method and executes it on target runtime environment (ExecuteSqlScriptStep) or just writes it to filesystem (FileOutputStep).
+Pattern steps are executed in serial order.
+Executable model elements have assigned pattern and delegate execution to it.
 
-# Patterns
-
-## Abstract parents of model elements
 
 # Context
 
-# Build skript
+Context defines named set of properties used to map model to topology of target runtime environment. The same model may (and should) be used to deploy and execute data integration process on multiple runtime environments. Context may also used to provide parametrisation for generic model of DI process.
+Context is identified by context name and may be specified in DISL project runtime.
+If context is not specified, default context named 'deafult' is used.
+
+Context is defined by property file [contextName].context.properties must be part of DISL project.
+It should be located in src/main/resources folder.
+It is good practice to use default.context.properties for development environment (personal or shared)
+so that execution of unit tests and scripts from IDE needs not explicit context configuration.
+Integration and production environment topology may be defined in separate non default contexts.
+
+For relational databases the topology is defined by configuration of logical schema in given context.
+Logical schema is just name which is used in DISL project to reference database schema.
+In runtime context properties are used to construct PhysicalSchema for each logical schema.
+PhysicalSchema defines JDBC connection and database schema name for DISL runtime.
+In con
+
+
+## Oracle schema definition
+
+    default=Oracle
+    default.host=[host]
+    default.port=[port]
+    default.serviceName=[serviceName]
+    default.schema=[user]
+    default.user=[user]
+    default.password=[password]
+
+## MS SQL Server schema definition
+
+    default=Mssql
+    default.host=[host]
+    default.databaseName=[databaseName]
+    default.schema=[schema]
+    default.user=[user]
+    default.password=[password]
+
+## Vertica schema definition
+
+    default=Vertica
+    default.host=[host]
+    default.databaseName=[databaseName]
+    default.schema=[schema]
+    default.schema=[schema]
+    default.user=[user]
+    default.password=[password]
+
+# Job
+
+Job defines logical set of executable elements which should be executed at once. Executable elements are typically mappings and other jobs.
+
+
+
+## Abstract parents of model elements
+
+## JUnit tests
+
+
+# Build script
+
 
 [GroovyConsole]: http://groovy-lang.org/groovyconsole.html
