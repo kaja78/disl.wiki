@@ -17,12 +17,14 @@ Core requirements and features:
 
 [Getting started guide](GettingStarted) 
 
-##ELT 
+## ELT
 Extraction Load Transform. Way of implementing data integration processes by using relational database as data transformation engine. Source data are loaded into target (or staging) database and later transformed and loaded into target tables using SQL queries.
-##MDA
+
+## MDA
 Model driven architecture. Software development approach where business logic is defined by model, which is hiding implementation and technical details. Modelling tool or other piece of software is used to generate output based on model and patterns. Patterns define logic used to transform model into target artifacts - source code, documentation, deployment scripts etc.
 Power users and analysts are developing model. Geeks and gurus are developing patterns. Once patterns are fixed, gurus are no more required to develop software. Well, sometimes things are little bit complicated ;-).
 Software tools are required for modelling. Many tools provide great model visualizations. But for data mapping one needs specialized and expensive tools. And there is no support for unit testing, shared libraries, syntax highlighting, impact analysis, refactoring and other great features available to geeks in theirs IDEs for free.
-##DISL
+
+## DISL
 Data integration specific language. DISL is domain specific language implemented in Groovy. It enables definition of data model and data mapping by concise code. Every SQL developer should be able to understand DISL code after reading the getting started guide.
 Model consists of text files which may be managed by git or your favourite source code management system. Any IDE supporting Groovy may be used for modelling. Free continuous integration servers may help you implement continuos delivery and schedule execution of data integration processes.
