@@ -5,7 +5,7 @@
 * Context - Context defines named set of properties used to map model to topology of target runtime environment. The same model may (and should) be used to deploy and execute data integration process on multiple runtime environments. Context may also used to provide parametrisation for generic model of DI process.
 * Scripts - DISL scripts are entry points for DISL project. Scripts may be used to execute, simulate, deploy or test parts of data integration process. Scripts may be also used to generate documentation or reverse engineer database objetcs. Scripts may be launched from IDE, so any IDE supporting Groovy may be used for development of DISL projects. DISL scripts may be of course launched from command line or [Groovy console][GroovyConsole].
 
-![](img/DISL model & pattern.jpg)
+![](https://github.com/kaja78/disl/wiki/img/DISL%20model%20%26%20pattern.jpg)
 
 #Model
 Elements of model are Groovy classes implemented using DISL API. DISL provides abstract parent class implementation for standard types of model elements in package org.disl.meta.
@@ -14,7 +14,7 @@ Elements of model are Groovy classes implemented using DISL API. DISL provides a
 Data model describes data structures used as sources or targets of data transformations.
 
 ### Table
-Data model consists of tables. DISL Table typically represents table deployed in relational database. But Table may also represent structure of text, XML or JSON file or service interface.
+Data model consists of DISL Tables. DISL Table typically represents table deployed in relational database. But DISL Table may also represent structure of text, XML or JSON file or service interface.
 DISL Table is defined as class extending org.disl.meta.Table. Structure of table is defined using instance properties of type org.disl.meta.Column. Anotations are used to specify additional metada like comments, data type or integrity constraints.
 
 
@@ -35,7 +35,7 @@ Check [unit tests](https://github.com/kaja78/disl/blob/master/disl/src/test/groo
 
 
 ### Domains
-Domains are used to define common properties for columns holding same type of values. Domain is implemented as class extending Column. One can define model specific properties which can be used in custom patterns. When using domains, table columns are modeled as fields of type Domain. 
+Domains are used to define common properties for columns holding same type of values. Domain is implemented as class extending Column. One can define model specific properties which can be used in custom patterns. When using domains, table columns are modelled as fields of type Domain. 
 
 Sample domain definition:
 
@@ -49,7 +49,7 @@ Sample domain definition:
 
 
 ### Constraints and comments
-Constraint and comments in disl data model are defined using annotations. Annotations may be specified on table level or column level.
+Constraints and comments in disl data model are defined using annotations. Annotations may be specified on table level or column level.
 
 * @Description - defines table or column level comment.
 * @DefaultValue - defines column default value.
@@ -60,7 +60,7 @@ Constraint and comments in disl data model are defined using annotations. Annota
 * @ForeignKey - defines foreign key. It can be used on column level or on table level enclosed in @ForeignKeys. Composite foreign key must be declared on table level.
 * @UniqueKey - defines unique key. It may be specified on column level or on table level enclosed in @UniqueKeys.
 
-Sample table with annotations used to declare comments and constraint:
+Sample table with annotations used to declare comments and constraints:
 
 	@Indexes(@Index(columns=["A","B"]))
 	@CheckConstraints(
@@ -110,7 +110,7 @@ Sample table with annotations used to declare comments and constraint:
 Data mapping represents data transformation model defined in DISL.
 
 ### Mappings
-Mapping defines single data transformation. Each mapping consists of mapping sources, column mappings and optionally mapping target. Mapping sources are database tables, views or other mappings (subqueries). Column mappings are SQL expressions based on mapping source columns. Mapping target specifies target table used to load transformed data into. Each mapping may be transformed into SQL query. Patterns are responsible for generating and executing target technology and design pattern specific code. In case DISL table used as mapping source represents non database object (text file, JSON ...) corresponding data must be imported into staging table before executing SQL query. Generated SQL query uses this staging table in its from clause. Importing data into staging table may be assured by corresponding table pattern. 
+Mapping defines single data transformation. Each mapping consists of mapping sources, column mappings and optionally mapping target. Mapping sources are database tables, views or other mappings (subqueries). Column mappings are SQL expressions based on mapping source columns. Mapping target specifies target table used to load transformed data into. Each mapping may be transformed into SQL query. Patterns are responsible for generating and executing target technology and design pattern specific code. In case DISL Table used as mapping source represents non database object (text file, JSON ...) corresponding data must be imported into staging table before executing SQL query. Generated SQL query uses this staging table in its from clause. Importing data into staging table may be assured by corresponding table pattern. 
 DISL Mapping is defined as class extending org.disl.meta.Mapping.  Source and target tables are also defined as instance properties of corresponding type. Join conditions, set operations, filters, group by and having clause may be defined by corresponding method calls in initMapping() method. Column mappings are defined as instance properties of type ColumnMapping. ColumnMapping must be initialize by values returned by createExpressionMapping() or createAggregateColumnMapping() methods. Alternatively one can use shorthannd methods e() or a().  All methods accept one parameter containing SQL expression. It may be string or column  of mapping source class. Groovy provides great string interpolation and multi line string support (see <http://www.groovy-lang.org/syntax.html#_double_quoted_string>). When referring to columns in SQL expressions string interpolation should be used whenever possible. For example use "AVG(${emp.SALARY})" instead of "AVG(emp.SALARY)". This enables proper refactoring and source code impact analysis in IDE.
 If mapping contains one ore more AgregateColumnMappings (createAggregateColumnMapping() or a() is used to initialize column mapping), group by clause is automatically generated as part of SQL query.  
 At runtime Mapping instances are created by MetaFactory class which ensures proper initialization of Mapping instance including dependency injection.
@@ -157,7 +157,7 @@ SQL query generated from sample mapping:
 
 
 ### Libraries
-Library provides implementation of data transformation functions used by mappings. Functions defined in libraries return strings containing valid SQL expression based on input parameters. In fact library functions are  SQL expression patterns which may be reused in multiple mappings. Arguments of library functions are typycilly placeholders for other SQL expressions - constants, columns or SQL expressions generated by onother library function calls.
+Library provides implementation of data transformation functions used by mappings. Functions defined in libraries return strings containing valid SQL expression based on input parameters. In fact library functions are  SQL expression patterns which may be reused in multiple mappings. Arguments of library functions are typically placeholders for other SQL expressions - constants, columns or SQL expressions generated by onother library function calls.
 By using library function properly, one can resolve many pains of today's ETL / mapping tools :
 * avoid code redundancy
 * clean and concise coding - Avoid using complex SQL expressions in data mapping. Split implementation of complex data transformation logic into multiple properly named library functions. Use self descriptive constants instead of literals (codes, ids ...) with hidden meanings. 
@@ -227,19 +227,20 @@ Executable model elements have assigned pattern and delegate execution to it.
 
 Context defines named set of properties used to map model to topology of target runtime environment. The same model may (and should) be used to deploy and execute data integration process on multiple runtime environments. Context may also used to provide parametrisation for generic model of DI process.
 Context is identified by context name and may be specified in DISL project runtime.
-If context is not specified, default context named 'deafult' is used.
+If context is not specified, default context named 'default' is used.
 
 Context is defined by property file [contextName].context.properties must be part of DISL project.
 It should be located in src/main/resources folder.
 It is good practice to use default.context.properties for development environment (personal or shared)
-so that execution of unit tests and scripts from IDE needs not explicit context configuration.
+so that execution of unit tests and scripts from IDE does not require explicit context configuration.
 Integration and production environment topology may be defined in separate non default contexts.
 
 For relational databases the topology is defined by configuration of logical schema in given context.
 Logical schema is just name which is used in DISL project to reference database schema.
 In runtime context properties are used to construct PhysicalSchema for each logical schema.
 PhysicalSchema defines JDBC connection and database schema name for DISL runtime.
-In con
+
+Sample schema definitions in property files:
 
 
 ## Oracle schema definition
