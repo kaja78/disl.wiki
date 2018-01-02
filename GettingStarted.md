@@ -15,7 +15,7 @@ Data model describes data structures used as sources or targets of data transfor
 
 ### Table
 Data model consists of DISL Tables. DISL Table typically represents table deployed in relational database. But DISL Table may also represent structure of text, XML or JSON file or service interface.
-DISL Table is defined as class extending org.disl.meta.Table. Structure of table is defined using instance properties of type org.disl.meta.Column. Anotations are used to specify additional metada like comments, data type or integrity constraints.
+DISL Table is defined as class extending org.disl.meta.Table. Structure of table is defined using instance properties of type org.disl.meta.Column. Anotations are used to specify additional metadata like comments, data types or integrity constraints.
 
 
 Sample table definition:
@@ -31,7 +31,7 @@ Sample table definition:
 	Column NAME
 	}
 	
-Check [unit tests](https://github.com/kaja78/disl/blob/master/disl/src/test/groovy/org/disl/meta/TestTable.groovy) to get overview of available for definition Table metadata.
+Check [unit tests](https://github.com/kaja78/disl/blob/master/disl/src/test/groovy/org/disl/meta/TestTable.groovy) to get overview of available options for DISL Table metadata definitions.
 
 
 ### Domains
