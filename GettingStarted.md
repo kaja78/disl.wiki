@@ -1,13 +1,15 @@
 # Components of DISL project
 
-* Model - Core of each DISL project is data model and data mapping model making up generic model of data integration (DI) process. Model is independent on target runtime environment.
+* Model - Core of each DISL project is data model, data mapping model and workflow  making up generic model of data integration (DI) process. Model is independent on target runtime environment.
 * Patterns - Patterns are responsible for generating output or executing code on target runtime environment based on DISL model elements.
 * Context - Context defines named set of properties used to map model to topology of target runtime environment. The same model may (and should) be used to deploy and execute data integration process on multiple runtime environments. Context may also used to provide parametrisation for generic model of DI process.
-* Scripts - DISL scripts are entry points for DISL project. Scripts may be used to execute, simulate, deploy or test parts of data integration process. Scripts may be also used to generate documentation or reverse engineer database objetcs. Scripts may be launched from IDE, so any IDE supporting Groovy may be used for development of DISL projects. DISL scripts may be of course launched from command line or [Groovy console][GroovyConsole].
+* Launcher - DISL launcher is basic entry point for DISL project. Launcher executes given DISL model element (table, mapping or job) based on passed parameters.
+* Scripts - DISL scripts are alternative entry points for DISL project. Scripts may be used to execute, simulate, deploy or test parts of data integration process. Scripts may be also used to generate documentation or reverse engineer database objetcs. Scripts may be launched from IDE, so any IDE supporting Groovy may be used for development of DISL projects. DISL scripts may be of course launched from command line or [Groovy console][GroovyConsole].
 
 ![](https://github.com/kaja78/disl/wiki/img/DISL%20model%20%26%20pattern.jpg)
 
-#Model
+# Model
+
 Elements of model are Groovy classes implemented using DISL API. DISL provides abstract parent class implementation for standard types of model elements in package org.disl.meta.
 
 ## Data model
@@ -213,6 +215,10 @@ Unit tests may be defined in separate files or as part of library:
 	static String femaleAvg(def sexFlag, def amount) {
 		"AVG(${amountForFemale(sexFlag,amount)})"
 	}
+
+## Workflow
+
+DISL execution workflow is defined using DISL Jobs. DISL job defines logical set of executable elements which should be executed at once. Executable elements are typically mappings and other jobs. Jobs may be used also to implement databse deployment and patching tasks.
 	
 # Pattern
 
@@ -272,9 +278,7 @@ Sample schema definitions in property files:
     default.user=[user]
     default.password=[password]
 
-# Job
 
-Job defines logical set of executable elements which should be executed at once. Executable elements are typically mappings and other jobs.
 
 
 
